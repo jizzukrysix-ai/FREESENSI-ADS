@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FREE X SENSI </title>
+    <title>EXPLOIT X SENSI </title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -189,7 +189,7 @@
                 Complete task to get FREE SENSI!
             </h2>
             <p class="text-xs sm:text-sm text-white/75 mb-4 max-w-xs font-normal">
-                Watch all 8 ads and complete verification to unlock.
+                Watch all 8 ads and choose any unlocked slot to download.
             </p>
 
             <!-- Ad Completion Progress Indicator Bar -->
@@ -206,7 +206,7 @@
                     <span id="unlockBtnText">Unlock Sensi (0/8)</span>
                 </button>
 
-                <!-- Action 2: Verify Task Button -->
+                <!-- Action 2: Verify Task / Open Slots Button -->
                 <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-glow-white py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-lg opacity-85">
                     <i id="verifyIcon" class="fa-solid fa-circle-check text-sm text-white/90"></i>
                     <span>Verify Task</span>
@@ -229,23 +229,21 @@
         <span id="toastMessage" class="flex-grow font-semibold">Please complete watching all ads first.</span>
     </div>
 
-    <!-- Download Modal Box -->
+    <!-- Slot Selection Modal Box -->
     <div id="downloadModal" class="fixed inset-0 backdrop-blur-md bg-black/80 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
         <div class="bg-[#141418] border border-white/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
 
-            <div class="w-16 h-16 bg-white/15 border border-white/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-inner">
-                <i class="fa-solid fa-file-circle-check"></i>
+            <div class="w-14 h-14 bg-white/15 border border-white/40 rounded-2xl flex items-center justify-center mx-auto mb-3 text-white text-xl shadow-inner">
+                <i class="fa-solid fa-layer-group"></i>
             </div>
 
-            <h3 class="text-xl font-extrabold text-white mb-1 tracking-wide">Verification Passed!</h3>
-            <p class="text-xs text-white/75 mb-6 leading-relaxed">Your premium FREE SENSI package is now unlocked and ready to download.</p>
+            <h3 class="text-xl font-extrabold text-white mb-1 tracking-wide">Slots Unlocked!</h3>
+            <p class="text-xs text-white/75 mb-4 leading-relaxed">Select any slot below to download its file.</p>
 
-            <a id="downloadLink" href="https://t.me/+3lMfToWsRqQyOTdl" download target="_blank" onclick="closeModal()" class="w-full btn-ready py-3.5 px-4 rounded-xl font-bold text-sm text-black flex items-center justify-center space-x-2 block shadow-xl transition-all">
-                <i class="fa-solid fa-download"></i>
-                <span>Download FREE SENSI File</span>
-            </a>
+            <!-- Slots Container (Rendered Dynamically) -->
+            <div id="slotsContainer" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-left"></div>
 
-            <button onclick="closeModal()" class="mt-4 text-xs font-medium text-white/70 hover:text-white transition-colors py-1">
+            <button onclick="closeModal()" class="mt-5 text-xs font-medium text-white/70 hover:text-white transition-colors py-1">
                 Close Window
             </button>
         </div>
@@ -265,8 +263,29 @@
             "58751"      // Ad 8
         ];
 
+        // Slot-by-Slot Files / Links (Update each slot's title, subtitle, and URL as needed)
+        const SLOT_FILES = [
+            {
+                slot: 1,
+                title: "DJ JIVAN",
+                subtitle: "RAM SENSI + OPTIMIZATION",
+                url: "https://drive.google.com/drive/u/0/mobile/folders/1A1J5U45s-ts3DKmxG8nD7Zdn1LwvJZ8k/1i78_XCtTqqopxdPVzONrGPvr_QI3v0Qc?sort=13&direction=a"
+            },
+            {
+                slot: 2,
+                title: "OB56 SENSI ✅️",
+                subtitle: "SENSI GENERATOR",
+                url: "https://aray97353-max.github.io/zervox-ff/"
+            },
+            {
+                slot: 3,
+                title: "UNAVAILABLE",
+                subtitle: "SOOON",
+                url: "SOON"
+            }
+        ];
+
         const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
-        const FILE_DOWNLOAD_URL = "https://t.me/+WSFMpfi_bi85NWE1";
 
         let currentAdStep = 0;
         let isAdLoading = false;
@@ -277,6 +296,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             initTelegramSDK();
             initBackgroundParticles();
+            renderSlots();
             updateUI();
         });
 
@@ -291,12 +311,41 @@
             }
         }
 
+        // Render Slot Buttons inside Modal
+        function renderSlots() {
+            const container = document.getElementById('slotsContainer');
+            if (!container) return;
+
+            container.innerHTML = SLOT_FILES.map((item, idx) => {
+                const isPrimary = idx === 0;
+                return `
+                    <a
+                        href="${item.url}"
+                        download
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="closeModal()"
+                        class="w-full ${isPrimary ? 'btn-ready' : 'btn-glow-white'} py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all"
+                    >
+                        <span class="flex items-center space-x-2.5 min-w-0">
+                            <i class="fa-solid fa-folder-open flex-shrink-0"></i>
+                            <span class="truncate">${item.title}</span>
+                        </span>
+                        <span class="flex items-center space-x-1.5 text-[11px] opacity-85 flex-shrink-0 ml-2">
+                            <span>${item.subtitle}</span>
+                            <i class="fa-solid fa-download"></i>
+                        </span>
+                    </a>
+                `;
+            }).join('');
+        }
+
         // 2. Dynamic Adsgram Handler with Block Rotation
         function handleWatchAd() {
             if (isAdLoading || coolDownTimer > 0) return;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showToast("All ads completed! Click 'Verify Task' to download.", "success");
+                showToast("All ads completed! Click 'Verify Task' to pick a slot.", "success");
                 return;
             }
 
@@ -348,7 +397,7 @@
 
             if (currentAdStep === TOTAL_ADS_REQUIRED) {
                 triggerConfetti();
-                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' now.`, "success");
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' to choose a slot.`, "success");
             } else {
                 showToast(`${tag} Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
@@ -457,9 +506,8 @@
         function openModal() {
             const modal = document.getElementById('downloadModal');
             const modalContent = document.getElementById('modalContent');
-            const downloadLink = document.getElementById('downloadLink');
 
-            downloadLink.href = FILE_DOWNLOAD_URL;
+            renderSlots();
 
             modal.classList.remove('hidden');
             setTimeout(() => {
