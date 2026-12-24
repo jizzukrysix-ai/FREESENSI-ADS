@@ -314,9 +314,9 @@
             {
                 slot: 1,
                 title: "SENSI GENERATOR",
-                subtitle: "AKASH SENSI GENERATOR",
+                subtitle: "EXPERT SENSI",
                 image: "https://i.ibb.co/0jJbMTYT/08fb684572ce788e621cc8470952778f.jpg",
-                url: "https://aray97353-max.github.io/zervox-ff/"
+                url: "https://drive.google.com/drive/folders/1Vz2Ds-SECMkiMvqVnIc9JsEZjGME0Bww"
             },
             {
                 slot: 2,
@@ -470,10 +470,12 @@
             updateUI();
 
             if (currentAdStep === TOTAL_ADS_REQUIRED) {
+                if (coolDownInterval) clearInterval(coolDownInterval);
+                coolDownTimer = 0;
                 triggerConfetti();
                 showToast(`All ${TOTAL_ADS_REQUIRED} steps completed! Click 'Open Presets' now.`, "success");
             } else {
-                showToast(`${tag} Step ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
+                showToast(`${tag ? tag + " " : ""}Step ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
             }
         }
@@ -618,6 +620,7 @@
 
         function initBackgroundParticles() {
             const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
             function resize() {
