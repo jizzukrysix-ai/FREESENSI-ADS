@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EXPLOIT X SENSI</title>
+    <title>PRO X SENSI</title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -14,7 +14,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Canvas Confetti for Completion Celebration -->
+    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <!-- Font Awesome Icons -->
@@ -43,7 +43,6 @@
             overflow-x: hidden;
         }
 
-        /* Pure White Neon Title */
         .title-glow {
             font-family: 'Rajdhani', 'Inter', sans-serif;
             letter-spacing: 3px;
@@ -54,7 +53,6 @@
                 0 0 56px rgba(255, 255, 255, 0.40);
         }
 
-        /* Main Shell Box */
         .shell-box {
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
             backdrop-filter: blur(18px);
@@ -66,7 +64,6 @@
                 0 24px 60px rgba(0, 0, 0, 0.92);
         }
 
-        /* Repositioned Square Showcase Box */
         .showcase-box {
             border: 1px solid rgba(255, 255, 255, 0.72);
             box-shadow:
@@ -80,7 +77,6 @@
             100% { transform: translateY(-5px); }
         }
 
-        /* Pure White Glow Buttons */
         .btn-white-glow {
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%);
             border: 1px solid rgba(255, 255, 255, 0.65);
@@ -104,7 +100,6 @@
             transform: scale(0.97);
         }
 
-        /* Solid Pure White Ready State */
         .btn-ready {
             background: #ffffff !important;
             color: #050506 !important;
@@ -124,7 +119,6 @@
             50% { transform: scale(1.02); box-shadow: 0 0 38px rgba(255, 255, 255, 1); }
         }
 
-        /* Shimmer Sweep */
         .shimmer::after {
             content: '';
             position: absolute;
@@ -147,14 +141,12 @@
             100% { transform: translate(100%, 100%) rotate(30deg); }
         }
 
-        /* Progress Bar */
         .progress-fill {
             background: #ffffff;
             box-shadow: 0 0 14px #ffffff, 0 0 28px rgba(255, 255, 255, 0.75);
             transition: width 0.35s ease;
         }
 
-        /* Slot Cards & Square Thumbnail */
         .slot-card {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
             border: 1px solid rgba(255, 255, 255, 0.45);
@@ -162,10 +154,15 @@
             transition: all 0.2s ease;
         }
 
-        .slot-card:hover {
+        .slot-card:hover:not(.slot-disabled) {
             border-color: #ffffff;
             box-shadow: 0 0 28px rgba(255, 255, 255, 0.38);
             transform: translateY(-1px);
+        }
+
+        .slot-disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         .slot-thumb {
@@ -179,7 +176,6 @@
             background: #050506;
         }
 
-        /* Ambient White Glow Orbs */
         .orb-top {
             background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%);
             animation: orb-breathe 6s ease-in-out infinite alternate;
@@ -198,45 +194,40 @@
 </head>
 <body class="flex flex-col items-center justify-center min-h-screen p-4 select-none relative">
 
-    <!-- Particle Canvas -->
     <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Pure White Ambient Lighting Orbs -->
     <div class="orb-top fixed -top-28 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full pointer-events-none z-0"></div>
     <div class="orb-bottom fixed -bottom-24 right-0 w-96 h-96 rounded-full pointer-events-none z-0"></div>
 
-    <!-- Main Rearranged Container -->
     <div class="w-full max-w-md z-10 flex flex-col gap-4">
 
-        <!-- Top Status Bar (Repositioned outside card) -->
+        <!-- Top Status Bar -->
         <div class="flex items-center justify-between px-1">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/50 bg-white/10 shadow-[0_0_16px_rgba(255,255,255,0.22)]">
                 <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_10px_#ffffff]"></span>
                 <span id="statusBadgeText" class="text-[10px] font-bold tracking-[0.2em] uppercase text-white">LOCKED</span>
             </div>
-            <span id="progressCountText" class="text-xs font-extrabold tracking-widest text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">0 / 8</span>
+            <span id="progressCountText" class="text-xs font-extrabold tracking-widest text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">0 / 7</span>
         </div>
 
         <!-- Primary Shell Box -->
         <div class="shell-box rounded-[28px] p-5 flex flex-col gap-5">
 
-            <!-- Title Block -->
             <div class="text-center">
                 <h1 class="text-3xl sm:text-4xl font-black title-glow uppercase leading-none">
-                    FREE SENSI !
+                    SENSI HUB
                 </h1>
                 <p class="text-[10px] font-semibold tracking-[0.28em] uppercase text-white/75 mt-2">
-                    SENSI UNLOCK PORTAL
+                    SENSITIVITY SETTINGS PORTAL
                 </p>
             </div>
 
-            <!-- Repositioned Split Hero Row (Square Box Left + Info/Meter Right) -->
             <div class="grid grid-cols-[112px_1fr] gap-4 items-center bg-white/[0.04] border border-white/30 rounded-2xl p-3">
                 <div class="showcase-box w-[112px] h-[112px] rounded-2xl overflow-hidden bg-black relative">
                     <img
                         id="centerImage"
                         src="https://i.ibb.co/gbqrPLwG/Gemini-Generated-Image-2da3f25792c73d01.png"
-                        alt="Center Display Image"
+                        alt="Sensi Hub Banner"
                         class="w-full h-full object-cover"
                     />
                 </div>
@@ -244,10 +235,10 @@
                 <div class="flex flex-col justify-between gap-2.5 text-left min-w-0">
                     <div>
                         <h2 class="text-sm sm:text-base font-extrabold text-white leading-snug">
-                            Complete 8 Ads
+                            Complete 7 Sponsors
                         </h2>
                         <p class="text-[11px] text-white/75 leading-relaxed mt-0.5">
-                            Unlock sensi files with fully free.
+                            Access sensitivity presets and optimization guides.
                         </p>
                     </div>
 
@@ -263,24 +254,22 @@
                 </div>
             </div>
 
-            <!-- Repositioned 2-Column Action Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button id="unlockBtn" onclick="handleWatchAd()" class="btn-white-glow shimmer py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
                     <i id="unlockIcon" class="fa-solid fa-play text-xs"></i>
-                    <span id="unlockBtnText">Unlock (0/8)</span>
+                    <span id="unlockBtnText">Start (0/7)</span>
                 </button>
 
                 <button id="verifyBtn" onclick="handleVerifyTask()" class="btn-white-glow py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 opacity-90">
                     <i id="verifyIcon" class="fa-solid fa-layer-group text-xs"></i>
-                    <span>Open Sensi</span>
+                    <span>Open Presets</span>
                 </button>
             </div>
 
         </div>
 
-        <!-- Footer -->
         <p class="text-[10px] text-center tracking-[0.2em] uppercase text-white/50">
-            EXPLOIT X SENSI SENSI PORTAL 
+            PRO X SENSI PORTAL
         </p>
 
     </div>
@@ -288,7 +277,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#0b0b0e] border border-white/75 text-white text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-[0_0_30px_rgba(255,255,255,0.35)] flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
         <i id="toastIcon" class="fa-solid fa-circle-info text-white text-base flex-shrink-0"></i>
-        <span id="toastMessage" class="flex-grow font-semibold">Please complete watching all ads first.</span>
+        <span id="toastMessage" class="flex-grow font-semibold">Please complete all steps first.</span>
     </div>
 
     <!-- Slot Selection Modal -->
@@ -299,10 +288,9 @@
                 <i class="fa-solid fa-layer-group"></i>
             </div>
 
-            <h3 class="text-xl font-extrabold text-white tracking-wide">Slots Unlocked</h3>
-            <p class="text-xs text-white/75 mt-1 mb-4">Choose a slot to download its file.</p>
+            <h3 class="text-xl font-extrabold text-white tracking-wide">Presets Ready</h3>
+            <p class="text-xs text-white/75 mt-1 mb-4">Choose a preset below to open it.</p>
 
-            <!-- Slot Cards with Square Thumbnail -->
             <div id="slotsContainer" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-left"></div>
 
             <button onclick="closeModal()" class="mt-4 w-full py-2.5 rounded-xl border border-white/35 text-xs font-semibold text-white/80 hover:text-white hover:border-white transition-colors">
@@ -311,47 +299,42 @@
         </div>
     </div>
 
-    <!-- Logic Controller Script -->
     <script>
-        // 8 Adsgram Block IDs (8 Ad Slots)
         const ADSGRAM_BLOCK_IDS = [
             "int-57670", // Ad 1
             "57674",     // Ad 2
             "int-58748", // Ad 3
             "57618",     // Ad 4
             "int-58749", // Ad 5
-            "int-58749", // Ad 6
-            "58750",     // Ad 7
-            "58751"      // Ad 8
+            "58750",     // Ad 6
+            "58751"      // Ad 7
         ];
 
-        // Slot-by-Slot Files / Links with Square Box Thumbnail Image Option
         const SLOT_FILES = [
             {
                 slot: 1,
-                title: "SENSI GENERATOR ",
-                subtitle: "AKASH SENSI GENERATOR ",
+                title: "SENSI GENERATOR",
+                subtitle: "AKASH SENSI GENERATOR",
                 image: "https://i.ibb.co/0jJbMTYT/08fb684572ce788e621cc8470952778f.jpg",
                 url: "https://aray97353-max.github.io/zervox-ff/"
             },
             {
                 slot: 2,
-                title: "JIVAN SENSI FREE",
-                subtitle: "SENSI + OPTIMIZATION ",
+                title: "JIVAN SENSI PRESET",
+                subtitle: "SENSI + OPTIMIZATION",
                 image: "https://i.ibb.co/XrYWJnPg/f33c650cca081ab3efca65b522dbb04e.jpg",
                 url: "https://drive.google.com/drive/u/0/mobile/folders/1A1J5U45s-ts3DKmxG8nD7Zdn1LwvJZ8k/1i78_XCtTqqopxdPVzONrGPvr_QI3v0Qc?sort=13&direction=a"
             },
             {
                 slot: 3,
-                title: "SENSI ADD WILL SOON",
-                subtitle: "SOON !",
+                title: "MORE COMING SOON",
+                subtitle: "STAY TUNED",
                 image: "https://i.ibb.co/JWV0y9Qf/4fafc67587488b37e12a2670e9a753bc.jpg",
-                url: "SOON"
+                url: ""
             }
         ];
 
-        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
-
+        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length;
         let currentAdStep = 0;
         let isAdLoading = false;
         let coolDownTimer = 0;
@@ -391,16 +374,31 @@
                 const safeTitle = escapeAttr(item.title);
                 const safeSubtitle = escapeAttr(item.subtitle);
                 const safeImage = escapeAttr(item.image || '');
-                const safeUrl = escapeAttr(item.url);
+                const hasValidUrl = item.url && item.url.startsWith('https://');
 
                 const thumbHtml = safeImage
                     ? `<div class="slot-thumb"><img src="${safeImage}" alt="${safeTitle}" class="w-full h-full object-cover" loading="lazy"></div>`
                     : `<div class="slot-thumb flex items-center justify-center text-white"><i class="fa-solid fa-image text-base"></i></div>`;
 
+                if (!hasValidUrl) {
+                    return `
+                        <div class="slot-card slot-disabled w-full p-2.5 rounded-2xl flex items-center gap-3 text-white">
+                            ${thumbHtml}
+                            <div class="min-w-0 flex-1">
+                                <div class="font-bold text-xs sm:text-sm text-white truncate">${safeTitle}</div>
+                                <div class="text-[11px] text-white/70 truncate">${safeSubtitle}</div>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clock text-xs"></i>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const safeUrl = escapeAttr(item.url);
                 return `
                     <a
                         href="${safeUrl}"
-                        download
                         target="_blank"
                         rel="noopener noreferrer"
                         onclick="closeModal()"
@@ -412,7 +410,7 @@
                             <div class="text-[11px] text-white/70 truncate">${safeSubtitle}</div>
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-white text-[#050506] flex items-center justify-center flex-shrink-0 shadow-[0_0_16px_rgba(255,255,255,0.75)]">
-                            <i class="fa-solid fa-download text-xs"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </div>
                     </a>
                 `;
@@ -423,7 +421,7 @@
             if (isAdLoading || coolDownTimer > 0) return;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showToast("All ads completed! Click 'Open Slots' to download.", "success");
+                showToast("All steps completed! Click 'Open Presets'.", "success");
                 return;
             }
 
@@ -442,7 +440,7 @@
                     AdController.show().then(() => {
                         onAdSuccess();
                     }).catch((error) => {
-                        console.warn("Adsgram execution failed/dismissed:", error);
+                        console.warn("Adsgram failed/dismissed:", error);
                         if (isLocalOrPreview()) {
                             onAdSuccess("[Demo]");
                         } else {
@@ -473,9 +471,9 @@
 
             if (currentAdStep === TOTAL_ADS_REQUIRED) {
                 triggerConfetti();
-                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Open Slots' now.`, "success");
+                showToast(`All ${TOTAL_ADS_REQUIRED} steps completed! Click 'Open Presets' now.`, "success");
             } else {
-                showToast(`${tag} Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
+                showToast(`${tag} Step ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
             }
         }
@@ -504,7 +502,7 @@
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
                 openModal();
             } else {
-                showToast(`Watch all ${TOTAL_ADS_REQUIRED} ads to unlock! (${currentAdStep}/${TOTAL_ADS_REQUIRED})`, "error");
+                showToast(`Complete all ${TOTAL_ADS_REQUIRED} steps first! (${currentAdStep}/${TOTAL_ADS_REQUIRED})`, "error");
             }
         }
 
@@ -524,7 +522,7 @@
             progressPercentText.innerText = `${percentage}%`;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                statusBadgeText.innerText = "UNLOCKED";
+                statusBadgeText.innerText = "READY";
                 unlockBtnText.innerText = `Done (${TOTAL_ADS_REQUIRED}/${TOTAL_ADS_REQUIRED})`;
                 unlockIcon.className = "fa-solid fa-check text-xs";
                 unlockBtn.classList.remove('shimmer');
@@ -539,7 +537,7 @@
                 unlockBtn.classList.add('opacity-75');
             } else {
                 statusBadgeText.innerText = "LOCKED";
-                unlockBtnText.innerText = `Unlock (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
+                unlockBtnText.innerText = `Start (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
                 unlockIcon.className = "fa-solid fa-play text-xs";
                 unlockBtn.classList.remove('opacity-75');
             }
